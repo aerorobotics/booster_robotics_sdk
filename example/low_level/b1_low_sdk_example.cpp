@@ -8,6 +8,8 @@
 #include <booster/robot/b1/b1_api_const.hpp>
 #include <booster/robot/channel/channel_publisher.hpp>
 
+#include <booster/robot/b1/b1_loco_client.hpp>
+
 
 // Before you start to run this example, please make sure the robot is in "Prepare" mode.
 // Then start to run this example and press ENTER to start control.
@@ -113,6 +115,15 @@ int main(int argc, char const *argv[]) {
   // wait for control
   std::cout << "Press ENTER to start ctrl ..." << std::endl;
   std::cin.get();
+
+  // Enter custom mode
+  booster::robot::b1::B1LocoClient client;
+  client.Init();
+  int res = client.ChangeMode(booster::robot::RobotMode::kCustom);
+
+  if (res == 0) {
+    std::cout << "entered custom mode" << std::endl;
+  }
 
   // start control
   std::cout << "Start low ctrl!" << std::endl;
