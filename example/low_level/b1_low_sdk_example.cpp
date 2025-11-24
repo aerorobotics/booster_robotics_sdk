@@ -121,9 +121,15 @@ int main(int argc, char const *argv[]) {
   client.Init();
   int res = client.ChangeMode(booster::robot::RobotMode::kCustom);
 
+  // std::this_thread::sleep_for(std::chrono::milliseconds(5000));
+
   if (res == 0) {
     std::cout << "entered custom mode" << std::endl;
+  } else {	
+    std::cout << "failed to enter custom mode" << std::endl;
   }
+
+  std::this_thread::sleep_for(std::chrono::milliseconds(3000));
 
   // start control
   std::cout << "Start low ctrl!" << std::endl;
